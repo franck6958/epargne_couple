@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  /* Marque — teal profond fintech */
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+  --color-brand-950: #052e2b;
+
+  /* Accent or discret — signe de valeur / patrimoine */
+  --color-gold-100: #f7ecd0;
+  --color-gold-200: #efd9a3;
+  --color-gold-300: #e3c06a;
+  --color-gold-400: #d4a72c;
+  --color-gold-500: #b98a1e;
+
+  /* Encre — titres et chiffres */
+  --color-ink: #0b1220;
+
+  --font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Cantarell, Roboto, system-ui, sans-serif;
+
+  /* Ombres étagées, feutrées */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.04), 0 8px 20px -6px rgba(15, 23, 42, 0.1);
+  --shadow-hero: 0 18px 40px -14px rgba(6, 46, 43, 0.55);
+}
+
+:root {
+  --background: #f3f6f8;
+  --foreground: #0b1220;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  /* Léger dégradé de fond, imperceptible mais premium */
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgba(15, 118, 110, 0.06), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* Chiffres financiers alignés et nets */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1;
+  letter-spacing: -0.01em;
+}
+
+/* Carte de surface standard */
+.card {
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Champs de formulaire cohérents */
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #d5dde5;
+  background: #fff;
+  padding: 0.72rem 0.9rem;
+  font-size: 1rem;
+  color: var(--foreground);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.field::placeholder {
+  color: #9aa7b4;
+}
+.field:focus {
+  border-color: var(--color-brand-600);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+}
+
+/* Bouton primaire premium */
+.btn-primary {
+  width: 100%;
+  border-radius: 0.85rem;
+  padding: 0.9rem 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(180deg, var(--color-brand-600), var(--color-brand-800));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset,
+    0 6px 16px -6px rgba(15, 118, 110, 0.6);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s;
+}
+.btn-primary:hover {
+  box-shadow: 0 8px 22px -6px rgba(15, 118, 110, 0.7);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+/* Fine ligne dorée décorative */
+.rule-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-300), transparent);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise 0.4s ease both;
+}
+
+/* Tracé progressif de la courbe d'évolution (pathLength normalisé à 1) */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.chart-line {
+  stroke-dasharray: 1;
+  animation: draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes area-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.chart-area {
+  animation: area-in 1.1s ease both;
+}
+
+/* Anneau pulsé sous le point de valeur actuelle */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+.chart-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-line,
+  .chart-area,
+  .chart-pulse {
+    animation: none;
+  }
+}

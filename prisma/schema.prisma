@@ -1,0 +1,119 @@
+// Schéma de données — Application d'épargne à deux (couple)
+// Devise : FCFA (montants entiers, sans décimales) → montant stocké en Int.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Un couple lie exactement deux comptes (extensible : la structure ne l'impose pas en dur).
+model Couple {
+  id         String          @id @default(cuid())
+  inviteCode String          @unique
+  createdAt  DateTime        @default(now())
+  users      User[]
+  savings    SavingsEntry[]
+
+  @@map("couples")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+
+  couple   Couple @relation(fields: [coupleId], references: [id], onDelete: Cascade)
+  coupleId String
+
+  declaredEntries  SavingsEntry[]  @relation("declaredBy")
+  validations      Validation[]    @relation("validatedBy")
+  notifications    Notification[]
+  pushSubscriptions PushSubscription[]
+
+  @@map("users")
+}
+
+enum SavingsStatus {
+  EN_ATTENTE
+  CONFIRME
+  REJETE
+}
+
+model SavingsEntry {
+  id            String        @id @default(cuid())
+  amount        Int           // FCFA, entier
+  note          String?
+  status        SavingsStatus @default(EN_ATTENTE)
+  declaredAt    DateTime      @default(now())
+
+  couple   Couple @relation(fields: [coupleId], references: [id], onDelete: Cascade)
+  coupleId String
+
+  declaredBy   User   @relation("declaredBy", fields: [declaredById], references: [id])
+  declaredById String
+
+  validation Validation?
+
+  @@index([coupleId])
+  @@map("savings_entries")
+}
+
+/// Trace de la validation croisée : qui a confirmé/rejeté, quand, et pourquoi.
+model Validation {
+  id             String   @id @default(cuid())
+  decision       SavingsStatus // CONFIRME ou REJETE
+  comment        String?
+  validatedAt    DateTime @default(now())
+
+  savingsEntry   SavingsEntry @relation(fields: [savingsEntryId], references: [id], onDelete: Cascade)
+  savingsEntryId String       @unique
+
+  validatedBy   User   @relation("validatedBy", fields: [validatedById], references: [id])
+  validatedById String
+
+  @@map("validations")
+}
+
+enum NotificationType {
+  RAPPEL          // rappel quotidien 18h
+  DEMANDE         // une épargne attend votre validation
+  VALIDATION      // votre épargne a été confirmée
+  REJET           // votre épargne a été signalée / rejetée
+  RELANCE         // épargne non validée depuis >24h
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  type      NotificationType
+  title     String
+  content   String
+  read      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  savingsEntryId String?
+
+  @@index([userId, read])
+  @@map("notifications")
+}
+
+/// Abonnement Web Push (PWA) — un utilisateur peut avoir plusieurs appareils.
+model PushSubscription {
+  id        String   @id @default(cuid())
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  @@map("push_subscriptions")
+}

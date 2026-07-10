@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Read(//home/franck-bolt/.nvm/versions/node/**)",
+      "Bash(command -v volta fnm)",
+      "Bash(break)",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/login)",
+      "Bash(curl -s -o /dev/null -w '%{http_code} \\(redir %{redirect_url}\\)' http://localhost:3000/dashboard)",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/manifest.webmanifest)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" --max-time 6 https://fonts.googleapis.com/)",
+      "Bash(xargs ls -lt --time-style=+%H:%M:%S)",
+      "Bash(curl -s -o /dev/null -w \"login HTTP %{http_code}\\\\n\" --max-time 5 http://localhost:3000/login)"
+    ]
+  }
+}
