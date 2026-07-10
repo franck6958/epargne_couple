@@ -104,11 +104,36 @@ Les envois sont **idempotents** (pas de doublon dans la journée / par épargne)
 | `npm run db:migrate`| Crée/applique une migration (dev)                |
 | `npm run db:deploy` | Applique les migrations existantes               |
 | `npm run seed`      | Insère les données de démonstration              |
+| `npm run db:reset`  | Remet les données à zéro (voir ci-dessous)       |
 | `npm run db:studio` | Ouvre Prisma Studio                              |
 | `npm run dev`       | Serveur de développement                         |
 | `npm run build`     | Build de production                              |
+
+## Remise à zéro des données (avant production)
+
+Pour repartir d'une base vierge (sans les données de démonstration) :
+
+```bash
+# Vide TOUT (comptes + épargnes) → base vierge, prête pour la production
+npm run db:reset -- --yes
+
+# Variante : garde les comptes/couples, ne remet à zéro que l'épargne
+npm run db:reset -- --yes --keep-users
+```
+
+Sans `--yes`, le script n'exécute rien (garde-fou anti-suppression accidentelle).
+⚠️ L'opération est **irréversible** — pensez à sauvegarder si besoin. En production,
+la commande s'applique à la base pointée par `DATABASE_URL`.
 
 ## Passer à un PostgreSQL hébergé (prod)
 
 Remplacer `DATABASE_URL` par l'URL de votre base (Neon, Supabase, Railway…),
 `npm run db:deploy`, puis déployer. Le code ne dépend pas de la base embarquée.
+
+Séquence type de mise en production :
+
+```bash
+# DATABASE_URL pointant vers la base de prod :
+npm run db:deploy          # applique les migrations
+npm run db:reset -- --yes  # part sur une base vierge (aucune donnée de démo)
+```
