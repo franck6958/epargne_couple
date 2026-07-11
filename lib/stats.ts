@@ -1,12 +1,14 @@
 import type { SavingsEntry, SavingsStatus } from "@prisma/client";
 
 export type EntryWithUsers = SavingsEntry & {
-  declaredBy: { id: string; name: string };
+  declaredBy: { id: string; name: string; image: string | null };
   validation: { validatedAt: Date; validatedBy: { name: string } } | null;
 };
 
+type Member = { id: string; name: string; image?: string | null };
+
 /** Solde et répartition par personne, calculés sur les épargnes CONFIRMÉES uniquement. */
-export function computeBreakdown(entries: EntryWithUsers[], members: { id: string; name: string }[]) {
+export function computeBreakdown(entries: EntryWithUsers[], members: Member[]) {
   const confirmed = entries.filter((e) => e.status === "CONFIRME");
   const perUser = new Map<string, number>();
   for (const m of members) perUser.set(m.id, 0);
@@ -16,7 +18,12 @@ export function computeBreakdown(entries: EntryWithUsers[], members: { id: strin
   const total = confirmed.reduce((acc, e) => acc + e.amount, 0);
   return {
     total,
-    perUser: members.map((m) => ({ id: m.id, name: m.name, amount: perUser.get(m.id) ?? 0 })),
+    perUser: members.map((m) => ({
+      id: m.id,
+      name: m.name,
+      image: m.image ?? null,
+      amount: perUser.get(m.id) ?? 0,
+    })),
   };
 }
 

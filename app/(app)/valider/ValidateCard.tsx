@@ -11,10 +11,11 @@ type Props = {
   amount: number;
   note: string | null;
   declaredByName: string;
+  declaredByImage: string | null;
   declaredAt: string;
 };
 
-export default function ValidateCard({ id, amount, note, declaredByName, declaredAt }: Props) {
+export default function ValidateCard({ id, amount, note, declaredByName, declaredByImage, declaredAt }: Props) {
   const [mode, setMode] = useState<"idle" | "rejecting">("idle");
   const [state, action, pending] = useActionState<ActionState, FormData>(validateSaving, undefined);
 
@@ -23,7 +24,7 @@ export default function ValidateCard({ id, amount, note, declaredByName, declare
       <input type="hidden" name="entryId" value={id} />
 
       <div className="flex items-start gap-3">
-        <Avatar name={declaredByName} size={40} />
+        <Avatar name={declaredByName} src={declaredByImage} size={40} />
         <div className="min-w-0">
           <p className="text-xl font-bold text-slate-800 tnum">{formatFcfa(amount)}</p>
           <p className="text-xs text-slate-400">

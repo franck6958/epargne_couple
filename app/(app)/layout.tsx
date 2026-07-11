@@ -15,7 +15,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <header className="sticky top-0 z-10 border-b border-slate-200/70 bg-white/80 px-4 py-3 backdrop-blur-xl">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
-            <Avatar name={user.name} size={38} />
+            <Avatar name={user.name} src={user.image} size={38} />
             <div className="min-w-0">
               <p className="text-[11px] text-slate-400">Bonjour</p>
               <p className="truncate text-sm font-semibold text-slate-800">{user.name}</p>

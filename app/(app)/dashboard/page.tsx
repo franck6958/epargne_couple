@@ -9,12 +9,12 @@ import Avatar from "@/app/components/Avatar";
 
 export default async function DashboardPage() {
   const user = await requireUser();
-  const members = user.couple.users.map((u) => ({ id: u.id, name: u.name }));
+  const members = user.couple.users.map((u) => ({ id: u.id, name: u.name, image: u.image }));
 
   const entries = (await prisma.savingsEntry.findMany({
     where: { coupleId: user.coupleId },
     include: {
-      declaredBy: { select: { id: true, name: true } },
+      declaredBy: { select: { id: true, name: true, image: true } },
       validation: { include: { validatedBy: { select: { name: true } } } },
     },
     orderBy: { declaredAt: "desc" },
@@ -48,7 +48,7 @@ export default async function DashboardPage() {
                 key={p.id}
                 className="flex items-center gap-2.5 rounded-xl bg-white/10 px-3 py-2.5 ring-1 ring-white/10 backdrop-blur"
               >
-                <Avatar name={p.name} size={34} />
+                <Avatar name={p.name} src={p.image} size={34} />
                 <div className="min-w-0">
                   <p className="truncate text-[11px] text-brand-100/90">{p.name}</p>
                   <p className="text-base font-semibold tnum">{formatFcfa(p.amount)}</p>
@@ -95,7 +95,7 @@ export default async function DashboardPage() {
           <ul className="divide-y divide-slate-100">
             {entries.slice(0, 5).map((e) => (
               <li key={e.id} className="flex items-center gap-3 py-2.5">
-                <Avatar name={e.declaredBy.name} size={36} />
+                <Avatar name={e.declaredBy.name} src={e.declaredBy.image} size={36} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-slate-800 tnum">{formatFcfa(e.amount)}</p>
                   <p className="truncate text-xs text-slate-400">

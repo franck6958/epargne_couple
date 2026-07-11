@@ -11,7 +11,7 @@ export default async function ValiderPage() {
 
   const pending = await prisma.savingsEntry.findMany({
     where: { coupleId: user.coupleId, status: "EN_ATTENTE" },
-    include: { declaredBy: { select: { id: true, name: true } } },
+    include: { declaredBy: { select: { id: true, name: true, image: true } } },
     orderBy: { declaredAt: "asc" },
   });
 
@@ -39,6 +39,7 @@ export default async function ValiderPage() {
                 amount={e.amount}
                 note={e.note}
                 declaredByName={e.declaredBy.name}
+                declaredByImage={e.declaredBy.image}
                 declaredAt={dateFmt(e.declaredAt)}
               />
             ))}
