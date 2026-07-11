@@ -109,6 +109,77 @@ Les envois sont **idempotents** (pas de doublon dans la journée / par épargne)
 | `npm run dev`       | Serveur de développement                         |
 | `npm run build`     | Build de production                              |
 
+## Application mobile (Capacitor) 📱
+
+L'app iOS/Android est une **coquille native (WebView)** qui charge l'app Next.js
+**en direct** depuis un serveur. On garde ainsi **100 % des fonctionnalités** :
+NextAuth, PostgreSQL/Prisma, Server Actions, `/api/cron`, push… (un export statique
+`output: 'export'` les casserait toutes, l'app étant full-stack).
+
+- Config : [`capacitor.config.ts`](capacitor.config.ts) — `appId: net.kamercenter.epargne`
+- Projets natifs : `android/` (buildable sous Linux) et `ios/` (build sur **macOS + Xcode** uniquement)
+- Écran de secours (serveur injoignable) : `mobile/www/index.html`
+
+### URL du serveur
+
+Réglée par la variable **`CAP_SERVER_URL`** (défaut : `http://192.168.1.114:3000`).
+Après tout changement d'URL, relancer `npm run cap:sync`.
+
+| Cible                              | URL à utiliser              |
+| ---------------------------------- | --------------------------- |
+| Appareil physique (même Wi-Fi)     | `http://<IP-LAN>:3000`      |
+| Émulateur Android                  | `http://10.0.2.2:3000`      |
+| Simulateur iOS                     | `http://localhost:3000`     |
+| Production                         | `https://mon-app.exemple.com` |
+
+> Le HTTP en clair (dev LAN) est autorisé via `usesCleartextTraffic` (Android) et
+> `cleartext: true` (Capacitor). En **production, utilisez HTTPS** et repassez `cleartext` à `false`.
+
+### Lancer sur Android
+
+```bash
+# 1) Démarrer la base + le serveur (accessibles depuis le téléphone)
+npm run db          # terminal 1
+npm run dev         # terminal 2  → http://0.0.0.0:3000
+
+# 2) Pointer Capacitor vers la bonne URL puis synchroniser
+CAP_SERVER_URL="http://<VOTRE-IP-LAN>:3000" npm run cap:sync
+
+# 3) Ouvrir dans Android Studio (build/run/APK depuis l'IDE)
+npm run cap:android
+# …ou builder/lancer en ligne de commande (nécessite un JDK 17 + un appareil connecté) :
+npm run cap:run:android
+```
+
+> ⚠️ Prérequis Android sur cette machine : le **SDK Android** est présent
+> (`~/Android/Sdk`) mais il faut un **JDK 17** (`java` introuvable actuellement).
+> Installez-le (ex. `dnf install java-17-openjdk-devel`) avant de compiler.
+
+### Lancer sur iOS (macOS requis)
+
+```bash
+CAP_SERVER_URL="http://localhost:3000" npm run cap:sync
+npm run cap:ios     # ouvre Xcode → Run sur simulateur/appareil
+```
+
+### Finition native
+
+Plugins Capacitor pour une vraie sensation d'app native (pilotés par
+[`app/components/NativeShell.tsx`](app/components/NativeShell.tsx), inactif dans un navigateur) :
+
+- **`@capacitor/status-bar`** — barre d'état teal (`#0f766e`), contenu clair
+- **`@capacitor/splash-screen`** — splash teal profond avec spinner, masqué dès l'app prête
+- **`@capacitor/app`** — bouton retour matériel Android (revient en arrière ou quitte à la racine)
+
+### Scripts mobiles
+
+| Commande                  | Effet                                             |
+| ------------------------- | ------------------------------------------------- |
+| `npm run cap:sync`        | Copie la config + assets dans android/ et ios/    |
+| `npm run cap:android`     | Ouvre le projet dans Android Studio               |
+| `npm run cap:ios`         | Ouvre le projet dans Xcode (macOS)                |
+| `npm run cap:run:android` | Build + lance sur un appareil/émulateur Android   |
+
 ## Remise à zéro des données (avant production)
 
 Pour repartir d'une base vierge (sans les données de démonstration) :

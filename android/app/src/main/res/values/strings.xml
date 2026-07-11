@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Épargne à Deux</string>
+    <string name="title_activity_main">Épargne à Deux</string>
+    <string name="package_name">net.kamercenter.epargne</string>
+    <string name="custom_url_scheme">net.kamercenter.epargne</string>
+</resources>

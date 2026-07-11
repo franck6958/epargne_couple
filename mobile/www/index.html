@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Épargne à Deux</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+        color: #ccfbf1;
+        text-align: center;
+        padding: 2rem;
+        background: radial-gradient(1200px 600px at 50% -10%, #0f766e, transparent 70%), #052e2b;
+      }
+      .logo { font-size: 3.5rem; }
+      h1 { font-size: 1.25rem; font-weight: 700; color: #fff; }
+      p { font-size: 0.9rem; color: #99f6e4; max-width: 20rem; line-height: 1.5; }
+      .spinner {
+        width: 32px; height: 32px; margin-top: 0.5rem;
+        border: 3px solid rgba(255, 255, 255, 0.2);
+        border-top-color: #2dd4bf;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <div class="logo">🐖</div>
+    <h1>Épargne à Deux</h1>
+    <div class="spinner"></div>
+    <p id="msg">Connexion à votre espace…</p>
+    <script>
+      // Écran de secours affiché tant que le serveur n'est pas joignable.
+      // Après quelques secondes sans chargement du serveur distant, on informe l'utilisateur.
+      setTimeout(function () {
+        document.getElementById("msg").textContent =
+          "Serveur injoignable. Vérifiez votre connexion, puis relancez l'application.";
+        document.querySelector(".spinner").style.display = "none";
+      }, 8000);
+    </script>
+  </body>
+</html>
