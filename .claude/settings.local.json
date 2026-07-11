@@ -21,7 +21,14 @@
       "Bash(echo \"exit=$?\")",
       "Bash(awk '{print $5\" octets \\(\"int\\($5/1048576\\)\" Mo\\)\"}')",
       "Bash(pkill -f \"gradle-wrapper.jar --version\")",
-      "Bash(pkill -f \"GradleWrapperMain --version\")"
+      "Bash(pkill -f \"GradleWrapperMain --version\")",
+      "Bash(ip -br addr)",
+      "Bash(ip -br link)",
+      "Bash(ip route *)",
+      "Bash(git config *)",
+      "Read(//home/franck-bolt/.ssh/**)",
+      "Read(//home/franck-bolt/.var/app/**)",
+      "Read(//usr/**)"
     ]
   }
 }

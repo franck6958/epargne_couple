@@ -57,10 +57,17 @@ export default function PushManager() {
 
   if (status === "unsupported") return null;
 
+  const base =
+    "inline-flex h-9 w-9 items-center justify-center rounded-full transition disabled:opacity-60";
+
   if (status === "on") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-xs font-medium text-brand-800">
-        <BellRinging size={15} weight="fill" /> Rappels activés
+      <span
+        className={`${base} bg-brand-100 text-brand-700`}
+        title="Rappels activés"
+        aria-label="Rappels activés"
+      >
+        <BellRinging size={18} weight="fill" />
       </span>
     );
   }
@@ -69,10 +76,13 @@ export default function PushManager() {
     <button
       onClick={enable}
       disabled={status === "busy"}
-      className="inline-flex items-center gap-1.5 rounded-full border border-brand-300 bg-white px-3 py-1 text-xs font-medium text-brand-800 disabled:opacity-60"
+      title="Activer les rappels"
+      aria-label="Activer les rappels"
+      className={`${base} border border-brand-200 bg-brand-50 text-brand-700 hover:bg-brand-100 ${
+        status === "busy" ? "animate-pulse" : ""
+      }`}
     >
-      <Bell size={15} weight="duotone" />
-      {status === "busy" ? "Activation…" : "Activer les rappels"}
+      <Bell size={18} weight="duotone" />
     </button>
   );
 }

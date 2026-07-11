@@ -13,24 +13,24 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col">
       <header className="sticky top-0 z-10 border-b border-slate-200/70 bg-white/80 px-4 py-3 backdrop-blur-xl">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2.5">
             <Avatar name={user.name} size={38} />
-            <div>
+            <div className="min-w-0">
               <p className="text-[11px] text-slate-400">Bonjour</p>
-              <p className="text-sm font-semibold text-slate-800">{user.name}</p>
+              <p className="truncate text-sm font-semibold text-slate-800">{user.name}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <PushManager />
             <form action={logout}>
               <button
                 type="submit"
                 aria-label="Déconnexion"
-                className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-3 py-1 text-xs text-slate-500 hover:bg-slate-50"
+                title="Déconnexion"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
               >
-                <SignOut size={15} weight="duotone" />
-                Déconnexion
+                <SignOut size={18} weight="duotone" />
               </button>
             </form>
           </div>
