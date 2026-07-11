@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { register, type AuthState } from "@/app/actions/auth";
+import PasswordField from "@/app/components/PasswordField";
 
 export default function RegisterForm() {
   const [state, action, pending] = useActionState<AuthState, FormData>(register, undefined);
@@ -28,14 +29,13 @@ export default function RegisterForm() {
       <label className="mb-1 block text-sm font-medium text-slate-600" htmlFor="password">
         Mot de passe
       </label>
-      <input
+      <PasswordField
         id="password"
         name="password"
-        type="password"
         required
         minLength={6}
         autoComplete="new-password"
-        className="field mb-4"
+        wrapperClassName="mb-4"
       />
 
       <label className="mb-1 block text-sm font-medium text-slate-600" htmlFor="inviteCode">

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { authenticate, type AuthState } from "@/app/actions/auth";
+import PasswordField from "@/app/components/PasswordField";
 
 export default function LoginForm() {
   const [state, action, pending] = useActionState<AuthState, FormData>(authenticate, undefined);
@@ -23,13 +24,12 @@ export default function LoginForm() {
       <label className="mb-1 block text-sm font-medium text-slate-600" htmlFor="password">
         Mot de passe
       </label>
-      <input
+      <PasswordField
         id="password"
         name="password"
-        type="password"
         required
         autoComplete="current-password"
-        className="field mb-5"
+        wrapperClassName="mb-5"
       />
 
       <button
