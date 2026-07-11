@@ -151,9 +151,10 @@ npm run cap:android
 npm run cap:run:android
 ```
 
-> ⚠️ Prérequis Android sur cette machine : le **SDK Android** est présent
-> (`~/Android/Sdk`) mais il faut un **JDK 17** (`java` introuvable actuellement).
-> Installez-le (ex. `dnf install java-17-openjdk-devel`) avant de compiler.
+> ⚠️ Prérequis Android : le **SDK Android** est présent (`~/Android/Sdk`) et un
+> **JDK 21** (imposé par Capacitor 8) est installé en portable dans `~/.jdks/` et
+> câblé via `org.gradle.java.home` dans `android/gradle.properties`. Sur une autre
+> machine, installez un JDK 21 (ex. `dnf install java-21-openjdk-devel`).
 
 ### Lancer sur iOS (macOS requis)
 

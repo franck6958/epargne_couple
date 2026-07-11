@@ -19,7 +19,9 @@
       "Read(//var/cache/**)",
       "Bash(curl -fSL --retry 3 -o jdk17.tar.gz \"https://api.adoptium.net/v3/binary/latest/17/ga/linux/x64/jdk/hotspot/normal/eclipse\")",
       "Bash(echo \"exit=$?\")",
-      "Bash(awk '{print $5\" octets \\(\"int\\($5/1048576\\)\" Mo\\)\"}')"
+      "Bash(awk '{print $5\" octets \\(\"int\\($5/1048576\\)\" Mo\\)\"}')",
+      "Bash(pkill -f \"gradle-wrapper.jar --version\")",
+      "Bash(pkill -f \"GradleWrapperMain --version\")"
     ]
   }
 }
