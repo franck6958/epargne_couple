@@ -55,3 +55,10 @@ next-env.d.ts
 /ios/App/build
 /ios/DerivedData
 *.keystore
+
+# APK généré (regénéré par `npm run cap:apk`, contient une URL de serveur figée) —
+# pour distribuer via GitHub, utiliser plutôt une Release, pas le suivi de fichier.
+/public/epargne.apk
+
+# Verrou runtime Claude Code
+.claude/scheduled_tasks.lock

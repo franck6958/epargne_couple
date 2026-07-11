@@ -1,0 +1,18 @@
+# Ne pas envoyer à Vercel (build web uniquement)
+node_modules
+.next
+.git
+.vercel
+
+# Base PostgreSQL locale (peut être volumineuse, inutile en prod)
+prisma/.pgdata
+
+# Projets mobiles natifs (Capacitor) — non nécessaires au build web
+android
+ios
+mobile
+
+# Fichiers d'environnement locaux (les variables viennent du dashboard Vercel)
+.env
+.env.local
+.env.*.local

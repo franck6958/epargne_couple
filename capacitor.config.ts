@@ -7,14 +7,14 @@ import type { CapacitorConfig } from "@capacitor/cli";
  *
  * L'URL du serveur est configurable via la variable d'environnement CAP_SERVER_URL.
  * Exemples :
- *   - Appareil physique sur le même Wi-Fi : http://192.168.1.114:3000
+ *   - Appareil physique sur le même Wi-Fi : http://192.168.1.130:3000
  *   - Émulateur Android (mappe l'hôte)      : http://10.0.2.2:3000
  *   - Simulateur iOS                        : http://localhost:3000
  *   - Production                            : https://mon-app.exemple.com
  *
  * Après avoir changé l'URL : `npm run cap:sync`.
  */
-const serverUrl = process.env.CAP_SERVER_URL?.trim() || "http://192.168.1.114:3000";
+const serverUrl = process.env.CAP_SERVER_URL?.trim() || "http://192.168.1.130:3000";
 const isHttp = serverUrl.startsWith("http://");
 
 const config: CapacitorConfig = {
