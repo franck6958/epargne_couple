@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 import NativeShell from "./components/NativeShell";
+import OfflineBanner from "./components/OfflineBanner";
 
 export const metadata: Metadata = {
   title: "Épargne à Deux",
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr" className="h-full antialiased">
       <body className="min-h-full">
+        <OfflineBanner />
         {children}
         <ServiceWorkerRegister />
         <NativeShell />

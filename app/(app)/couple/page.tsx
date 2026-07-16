@@ -3,6 +3,8 @@ import { requireUser, partnerOf } from "@/lib/dal";
 import CopyCode from "./CopyCode";
 import Avatar from "@/app/components/Avatar";
 import ProfilePhotoUploader from "@/app/components/ProfilePhotoUploader";
+import ProfileEditForm from "@/app/components/ProfileEditForm";
+import ChangePasswordForm from "@/app/components/ChangePasswordForm";
 
 export default async function CouplePage() {
   const user = await requireUser();
@@ -15,6 +17,16 @@ export default async function CouplePage() {
       <section className="card p-5">
         <h2 className="mb-3 text-sm font-semibold text-slate-700">Ma photo de profil</h2>
         <ProfilePhotoUploader name={user.name} image={user.image} />
+      </section>
+
+      <section className="card p-5">
+        <h2 className="mb-3 text-sm font-semibold text-slate-700">Mon profil</h2>
+        <ProfileEditForm name={user.name} email={user.email} />
+      </section>
+
+      <section className="card p-5">
+        <h2 className="mb-3 text-sm font-semibold text-slate-700">Mot de passe</h2>
+        <ChangePasswordForm />
       </section>
 
       <section className="card p-5">
