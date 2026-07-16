@@ -42,8 +42,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           >
             <UserPlus size={18} weight="duotone" className="shrink-0" />
             <span>
-              Votre partenaire n'a pas encore rejoint —{" "}
-              <span className="font-semibold underline">partager le code d'invitation</span>
+              Votre partenaire n&apos;a pas encore rejoint —{" "}
+              <span className="font-semibold underline">partager le code d&apos;invitation</span>
             </span>
           </Link>
         )}

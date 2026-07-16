@@ -28,7 +28,10 @@
       "Bash(git config *)",
       "Read(//home/franck-bolt/.ssh/**)",
       "Read(//home/franck-bolt/.var/app/**)",
-      "Read(//usr/**)"
+      "Read(//usr/**)",
+      "mcp__claude_ai_Vercel__list_projects",
+      "mcp__claude_ai_Vercel__get_project",
+      "mcp__claude_ai_Supabase__restore_project"
     ]
   }
 }

@@ -237,7 +237,7 @@ function Header({ first, last, delta }: { first?: string; last?: string; delta?:
   return (
     <div className="flex items-start justify-between gap-3">
       <div>
-        <h2 className="text-sm font-semibold text-slate-700">Évolution de l'épargne</h2>
+        <h2 className="text-sm font-semibold text-slate-700">Évolution de l&apos;épargne</h2>
         {first && last && (
           <p className="mt-0.5 text-[11px] text-slate-400">
             {first === last ? first : `${first} → ${last}`}

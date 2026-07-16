@@ -72,7 +72,7 @@ export default function StoreBadges({ apkReady }: { apkReady: boolean }) {
     <div className="mt-6">
       <div className="mb-3 flex items-center gap-3 text-brand-100/70">
         <span className="h-px flex-1 bg-white/15" />
-        <span className="text-[11px] uppercase tracking-wider">Télécharger l'application</span>
+        <span className="text-[11px] uppercase tracking-wider">Télécharger l&apos;application</span>
         <span className="h-px flex-1 bg-white/15" />
       </div>
       <div className="grid grid-cols-2 gap-3">
@@ -94,7 +94,7 @@ export default function StoreBadges({ apkReady }: { apkReady: boolean }) {
       </div>
       {apkReady && (
         <p className="mt-2 text-center text-[11px] text-brand-100/60">
-          Fichier .apk — autorisez l'installation depuis cette source sur Android.
+          Fichier .apk — autorisez l&apos;installation depuis cette source sur Android.
         </p>
       )}
     </div>

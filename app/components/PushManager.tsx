@@ -20,7 +20,7 @@ export default function PushManager() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (!("serviceWorker" in navigator) || !("PushManager" in window) || !vapidKey) {
-      setStatus("unsupported");
+      Promise.resolve().then(() => setStatus("unsupported"));
       return;
     }
     navigator.serviceWorker.ready

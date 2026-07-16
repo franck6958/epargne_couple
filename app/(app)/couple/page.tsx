@@ -41,7 +41,7 @@ export default async function CouplePage() {
       {!partner && (
         <section className="rounded-2xl border border-brand-100 bg-gradient-to-br from-brand-50 to-white p-5 text-center shadow-card">
           <ShareNetwork size={30} weight="duotone" className="mx-auto mb-2 text-brand-600" />
-          <p className="text-sm text-slate-600">Code d'invitation à partager avec votre partenaire :</p>
+          <p className="text-sm text-slate-600">Code d&apos;invitation à partager avec votre partenaire :</p>
           <p className="mt-3 select-all font-mono text-3xl font-bold tracking-[0.3em] text-brand-800 tnum">
             {user.couple.inviteCode}
           </p>

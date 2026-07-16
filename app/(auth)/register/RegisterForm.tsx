@@ -39,7 +39,7 @@ export default function RegisterForm() {
       />
 
       <label className="mb-1 block text-sm font-medium text-slate-600" htmlFor="inviteCode">
-        Code d'invitation <span className="font-normal text-slate-400">(optionnel)</span>
+        Code d&apos;invitation <span className="font-normal text-slate-400">(optionnel)</span>
       </label>
       <input
         id="inviteCode"
