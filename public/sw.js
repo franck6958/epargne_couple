@@ -70,7 +70,8 @@ self.addEventListener("push", (event) => {
     icon: "/icon-192x192.png",
     badge: "/icon-192x192.png",
     data: { url: data.url || "/dashboard" },
-    vibrate: [100, 50, 100],
+    vibrate: [300, 150, 300, 150, 300, 150, 500],
+    requireInteraction: true,
   };
 
   event.waitUntil(self.registration.showNotification(title, options));
