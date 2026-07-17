@@ -12,7 +12,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col">
-      <header className="sticky top-0 z-10 border-b border-slate-200/70 bg-white/80 px-4 py-3 backdrop-blur-xl">
+      <header className="sticky top-0 z-10 border-b border-slate-200/70 bg-white/80 px-4 py-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-xl">
         <div className="flex items-center justify-between gap-3">
           <Link href="/couple" className="flex min-w-0 items-center gap-2.5">
             <Avatar name={user.name} src={user.image} size={38} />
