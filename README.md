@@ -64,13 +64,15 @@ npm run dev            # http://localhost:3000
 Route protégée : `GET /api/cron/reminder` avec l'en-tête
 `Authorization: Bearer $CRON_SECRET` (voir `.env.local`).
 
-À déclencher chaque jour à 18h (heure du Cameroun, WAT). Exemples :
+En production, le déclenchement est géré par **Vercel Cron** (`vercel.json`) :
+`0 17 * * *` (17h UTC = 18h WAT, le Cameroun n'a pas de changement d'heure).
+Vercel ajoute automatiquement l'en-tête `Authorization: Bearer $CRON_SECRET` à
+condition que cette variable soit bien définie dans les env vars du projet
+(Production). Sur le plan Hobby, l'heure exacte peut varier de quelques
+minutes dans l'heure ciblée.
 
 ```bash
-# cron système (crontab -e) — tous les jours à 18h00
-0 18 * * * curl -s -H "Authorization: Bearer $CRON_SECRET" https://mon-app/api/cron/reminder
-
-# ou en local pour tester
+# test manuel en local
 curl -H "Authorization: Bearer <CRON_SECRET>" http://localhost:3000/api/cron/reminder
 ```
 
