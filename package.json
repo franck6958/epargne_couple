@@ -24,6 +24,10 @@
   "prisma": {
     "seed": "node prisma/seed.mjs"
   },
+  "overrides": {
+    "uuid": "^11.1.0",
+    "glob": "^13.0.6"
+  },
   "dependencies": {
     "@capacitor/android": "^8.4.1",
     "@capacitor/app": "^8.1.0",
