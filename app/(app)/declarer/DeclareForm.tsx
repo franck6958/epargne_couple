@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { useActionState } from "react";
 import { PiggyBank } from "@phosphor-icons/react";
 import { declareSaving, type ActionState } from "@/app/actions/savings";
+import Spinner from "@/app/components/Spinner";
 
 const quick = [1000, 2000, 5000, 10000, 25000];
 
@@ -75,7 +76,7 @@ export default function DeclareForm() {
         disabled={pending}
         className="btn-primary flex items-center justify-center gap-2"
       >
-        <PiggyBank size={22} weight="fill" />
+        {pending ? <Spinner size={20} /> : <PiggyBank size={22} weight="fill" />}
         {pending ? "Enregistrement…" : "J'ai épargné"}
       </button>
 

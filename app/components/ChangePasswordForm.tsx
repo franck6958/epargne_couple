@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef } from "react";
 import { changePassword, type ProfileState } from "@/app/actions/profile";
 import PasswordField from "@/app/components/PasswordField";
+import Spinner from "@/app/components/Spinner";
 
 export default function ChangePasswordForm() {
   const [state, action, pending] = useActionState<ProfileState, FormData>(changePassword, {});
@@ -59,8 +60,9 @@ export default function ChangePasswordForm() {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60"
+        className="flex items-center justify-center gap-2 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60"
       >
+        {pending && <Spinner size={16} />}
         {pending ? "Enregistrement…" : "Changer le mot de passe"}
       </button>
     </form>

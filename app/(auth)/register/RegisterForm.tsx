@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { register, type AuthState } from "@/app/actions/auth";
 import PasswordField from "@/app/components/PasswordField";
+import Spinner from "@/app/components/Spinner";
 
 export default function RegisterForm() {
   const [state, action, pending] = useActionState<AuthState, FormData>(register, undefined);
@@ -55,8 +56,9 @@ export default function RegisterForm() {
       <button
         type="submit"
         disabled={pending}
-        className="btn-primary"
+        className="btn-primary flex items-center justify-center gap-2"
       >
+        {pending && <Spinner size={16} />}
         {pending ? "Création…" : "Créer mon compte"}
       </button>
 

@@ -5,6 +5,7 @@ import { SealCheck, Warning } from "@phosphor-icons/react";
 import { validateSaving, type ActionState } from "@/app/actions/savings";
 import { formatFcfa } from "@/lib/fcfa";
 import Avatar from "@/app/components/Avatar";
+import Spinner from "@/app/components/Spinner";
 
 type Props = {
   id: string;
@@ -56,8 +57,8 @@ export default function ValidateCard({ id, amount, note, declaredByName, declare
               disabled={pending}
               className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-brand-600 to-brand-800 py-2.5 text-sm font-semibold text-white shadow-[0_6px_16px_-6px_rgba(15,118,110,0.6)] transition active:translate-y-px disabled:opacity-60"
             >
-              <SealCheck size={18} weight="fill" />
-              {pending ? "…" : "Confirmer l'épargne"}
+              {pending ? <Spinner size={16} /> : <SealCheck size={18} weight="fill" />}
+              {pending ? "Confirmation…" : "Confirmer l'épargne"}
             </button>
             <button
               type="button"
@@ -77,8 +78,8 @@ export default function ValidateCard({ id, amount, note, declaredByName, declare
               disabled={pending}
               className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-red-600 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
             >
-              <Warning size={18} weight="fill" />
-              {pending ? "…" : "Confirmer le signalement"}
+              {pending ? <Spinner size={16} /> : <Warning size={18} weight="fill" />}
+              {pending ? "Envoi…" : "Confirmer le signalement"}
             </button>
             <button
               type="button"

@@ -3,6 +3,7 @@
 import { useActionState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { updateProfile, type ProfileState } from "@/app/actions/profile";
+import Spinner from "@/app/components/Spinner";
 
 export default function ProfileEditForm({ name, email }: { name: string; email: string }) {
   const [state, action, pending] = useActionState<ProfileState, FormData>(updateProfile, {});
@@ -53,8 +54,9 @@ export default function ProfileEditForm({ name, email }: { name: string; email: 
       <button
         type="submit"
         disabled={pending}
-        className="rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60"
+        className="flex items-center justify-center gap-2 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60"
       >
+        {pending && <Spinner size={16} />}
         {pending ? "Enregistrement…" : "Enregistrer"}
       </button>
     </form>
