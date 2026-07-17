@@ -13,6 +13,7 @@ if (!process.env.DATABASE_URL) {
 try {
   execSync("npx prisma migrate deploy", { stdio: "inherit" });
 } catch (e) {
-  console.error("[migrate] Échec de l'application des migrations :", e.message);
-  process.exit(1);
+  // Non-bloquant : une base injoignable/mal configurée ne doit pas empêcher tout
+  // le site de se déployer (seules les routes touchant le schéma manquant échoueront).
+  console.error("[migrate] Échec de l'application des migrations (build poursuivi quand même) :", e.message);
 }
