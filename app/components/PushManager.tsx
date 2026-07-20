@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Bell, BellRinging } from "@phosphor-icons/react";
-import { saveSubscription } from "@/app/actions/push";
+import { saveSubscription, saveDeviceToken } from "@/app/actions/push";
 
 function urlBase64ToUint8Array(base64String: string) {
   const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
@@ -13,25 +13,69 @@ function urlBase64ToUint8Array(base64String: string) {
   return output;
 }
 
+// Sur Android/iOS (coquille Capacitor), l'API Web Push n'existe pas dans la
+// WebView : on passe par Firebase Cloud Messaging via @capacitor/push-notifications.
+async function enableNativePush(): Promise<"on" | "idle"> {
+  const { Capacitor } = await import("@capacitor/core");
+  const { PushNotifications } = await import("@capacitor/push-notifications");
+
+  let permission = await PushNotifications.checkPermissions();
+  if (permission.receive !== "granted") {
+    permission = await PushNotifications.requestPermissions();
+  }
+  if (permission.receive !== "granted") return "idle";
+
+  return new Promise((resolve) => {
+    PushNotifications.addListener("registration", async (token) => {
+      await saveDeviceToken({
+        token: token.value,
+        platform: Capacitor.getPlatform() === "ios" ? "ios" : "android",
+      });
+      resolve("on");
+    });
+    PushNotifications.addListener("registrationError", () => resolve("idle"));
+    PushNotifications.register();
+  });
+}
+
 export default function PushManager() {
   const [status, setStatus] = useState<"idle" | "on" | "unsupported" | "busy">("idle");
+  const [native, setNative] = useState(false);
   const vapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !vapidKey) {
-      Promise.resolve().then(() => setStatus("unsupported"));
-      return;
-    }
-    navigator.serviceWorker.ready
-      .then((reg) => reg.pushManager.getSubscription())
-      .then((sub) => setStatus(sub ? "on" : "idle"))
-      .catch(() => setStatus("idle"));
+
+    (async () => {
+      const { Capacitor } = await import("@capacitor/core");
+      if (Capacitor.isNativePlatform()) {
+        setNative(true);
+        const { PushNotifications } = await import("@capacitor/push-notifications");
+        const permission = await PushNotifications.checkPermissions();
+        setStatus(permission.receive === "granted" ? "on" : "idle");
+        return;
+      }
+
+      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !vapidKey) {
+        setStatus("unsupported");
+        return;
+      }
+      navigator.serviceWorker.ready
+        .then((reg) => reg.pushManager.getSubscription())
+        .then((sub) => setStatus(sub ? "on" : "idle"))
+        .catch(() => setStatus("idle"));
+    })();
   }, [vapidKey]);
 
   async function enable() {
-    if (!vapidKey) return;
     setStatus("busy");
+
+    if (native) {
+      setStatus(await enableNativePush());
+      return;
+    }
+
+    if (!vapidKey) return;
     try {
       const permission = await Notification.requestPermission();
       if (permission !== "granted") {

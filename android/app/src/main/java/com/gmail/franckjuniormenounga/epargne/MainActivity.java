@@ -1,4 +1,4 @@
-package net.kamercenter.epargne;
+package com.gmail.franckjuniormenounga.epargne;
 
 import com.getcapacitor.BridgeActivity;
 

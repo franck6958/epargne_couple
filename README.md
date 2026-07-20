@@ -118,7 +118,7 @@ L'app iOS/Android est une **coquille native (WebView)** qui charge l'app Next.js
 NextAuth, PostgreSQL/Prisma, Server Actions, `/api/cron`, push… (un export statique
 `output: 'export'` les casserait toutes, l'app étant full-stack).
 
-- Config : [`capacitor.config.ts`](capacitor.config.ts) — `appId: net.kamercenter.epargne`
+- Config : [`capacitor.config.ts`](capacitor.config.ts) — `appId: com.gmail.franckjuniormenounga.epargne`
 - Projets natifs : `android/` (buildable sous Linux) et `ios/` (build sur **macOS + Xcode** uniquement)
 - Écran de secours (serveur injoignable) : `mobile/www/index.html`
 

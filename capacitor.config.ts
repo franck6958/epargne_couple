@@ -18,7 +18,7 @@ const serverUrl = process.env.CAP_SERVER_URL?.trim() || "http://192.168.1.130:30
 const isHttp = serverUrl.startsWith("http://");
 
 const config: CapacitorConfig = {
-  appId: "net.kamercenter.epargne",
+  appId: "com.gmail.franckjuniormenounga.epargne",
   appName: "Épargne à Deux",
   // Dossier de secours (écran de chargement) embarqué dans l'app ; le contenu réel
   // vient de `server.url`. Ce dossier doit exister pour `cap add` / `cap sync`.

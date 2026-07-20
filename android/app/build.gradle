@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "net.kamercenter.epargne"
+    namespace = "com.gmail.franckjuniormenounga.epargne"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "net.kamercenter.epargne"
+        applicationId "com.gmail.franckjuniormenounga.epargne"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

@@ -23,3 +23,22 @@ export async function saveSubscription(sub: unknown): Promise<{ ok: boolean }> {
   });
   return { ok: true };
 }
+
+const deviceTokenSchema = z.object({
+  token: z.string().min(1),
+  platform: z.enum(["android", "ios"]),
+});
+
+export async function saveDeviceToken(input: unknown): Promise<{ ok: boolean }> {
+  const user = await requireUser();
+  const parsed = deviceTokenSchema.safeParse(input);
+  if (!parsed.success) return { ok: false };
+
+  const { token, platform } = parsed.data;
+  await prisma.deviceToken.upsert({
+    where: { token },
+    update: { userId: user.id, platform },
+    create: { token, platform, userId: user.id },
+  });
+  return { ok: true };
+}

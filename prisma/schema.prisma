@@ -36,6 +36,7 @@ model User {
   validations      Validation[]    @relation("validatedBy")
   notifications    Notification[]
   pushSubscriptions PushSubscription[]
+  deviceTokens      DeviceToken[]
 
   @@map("users")
 }
@@ -118,4 +119,18 @@ model PushSubscription {
   userId String
 
   @@map("push_subscriptions")
+}
+
+/// Token FCM (push natif) — utilisé quand l'app tourne dans la coquille Capacitor
+/// (Android/iOS), où l'API Web Push n'est pas disponible.
+model DeviceToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  platform  String
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  @@map("device_tokens")
 }
