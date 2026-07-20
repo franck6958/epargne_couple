@@ -16,6 +16,7 @@ model Couple {
   createdAt  DateTime        @default(now())
   users      User[]
   savings    SavingsEntry[]
+  messages   Message[]
 
   @@map("couples")
 }
@@ -37,6 +38,7 @@ model User {
   notifications    Notification[]
   pushSubscriptions PushSubscription[]
   deviceTokens      DeviceToken[]
+  messages          Message[]
 
   @@map("users")
 }
@@ -133,4 +135,20 @@ model DeviceToken {
   userId String
 
   @@map("device_tokens")
+}
+
+/// Messagerie privée du couple — un fil unique par couple, en temps réel (polling).
+model Message {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+
+  couple   Couple @relation(fields: [coupleId], references: [id], onDelete: Cascade)
+  coupleId String
+
+  sender   User   @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  senderId String
+
+  @@index([coupleId, createdAt])
+  @@map("messages")
 }

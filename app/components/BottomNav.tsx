@@ -7,6 +7,7 @@ import {
   PlusCircle,
   SealCheck,
   ClockCounterClockwise,
+  ChatCircleDots,
   type Icon,
 } from "@phosphor-icons/react";
 
@@ -14,6 +15,7 @@ const items: { href: string; label: string; icon: Icon }[] = [
   { href: "/dashboard", label: "Tableau", icon: ChartPieSlice },
   { href: "/declarer", label: "Déclarer", icon: PlusCircle },
   { href: "/valider", label: "Valider", icon: SealCheck },
+  { href: "/messages", label: "Messages", icon: ChatCircleDots },
   { href: "/historique", label: "Historique", icon: ClockCounterClockwise },
 ];
 
@@ -22,7 +24,7 @@ export default function BottomNav() {
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-lg border-t border-slate-200/70 bg-white/85 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]">
-      <ul className="grid grid-cols-4 px-2">
+      <ul className="grid grid-cols-5 px-2">
         {items.map((it) => {
           const active = pathname === it.href;
           const Ico = it.icon;
