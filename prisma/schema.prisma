@@ -29,6 +29,8 @@ model User {
   /// Photo de profil, stockée en data URL (image redimensionnée côté client). Null = initiales.
   image        String?
   createdAt    DateTime @default(now())
+  /// Dernière ouverture de la messagerie — base du badge « messages non lus ».
+  messagesReadAt DateTime?
 
   couple   Couple @relation(fields: [coupleId], references: [id], onDelete: Cascade)
   coupleId String

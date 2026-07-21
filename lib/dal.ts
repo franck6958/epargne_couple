@@ -30,3 +30,16 @@ export async function requireUser(): Promise<CurrentUser> {
 export function partnerOf(user: CurrentUser) {
   return user.couple.users.find((u) => u.id !== user.id) ?? null;
 }
+
+/** Nombre de messages du partenaire non encore lus par l'utilisateur (badge de nav). */
+export async function unreadMessageCount(user: CurrentUser): Promise<number> {
+  const partner = partnerOf(user);
+  if (!partner) return 0;
+  return prisma.message.count({
+    where: {
+      coupleId: user.coupleId,
+      senderId: partner.id,
+      ...(user.messagesReadAt ? { createdAt: { gt: user.messagesReadAt } } : {}),
+    },
+  });
+}

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { PaperPlaneRight, ChatsCircle, Clock, WarningCircle } from "@phosphor-icons/react";
 import Avatar from "@/app/components/Avatar";
 import Spinner from "@/app/components/Spinner";
-import { sendMessage, type ChatMessage } from "@/app/actions/messages";
+import { sendMessage, markMessagesRead, type ChatMessage } from "@/app/actions/messages";
 
 /** Message tel que rendu à l'écran (peut être en cours d'envoi ou en échec). */
 type UiMessage = ChatMessage & { pending?: boolean; failed?: boolean };
@@ -68,9 +68,10 @@ export default function Chat({
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: smooth ? "smooth" : "auto" });
   }, []);
 
-  // Descend en bas au montage.
+  // Descend en bas et marque la messagerie comme lue au montage.
   useEffect(() => {
     scrollToBottom(false);
+    markMessagesRead().catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -87,11 +88,15 @@ export default function Chat({
       const data: { messages: ChatMessage[] } = await res.json();
       if (data.messages.length > 0) {
         setMessages((prev) => merge(prev, data.messages));
+        // On lit en direct : tout message reçu du partenaire est aussitôt « lu ».
+        if (data.messages.some((m) => m.senderId !== meId)) {
+          markMessagesRead().catch(() => {});
+        }
       }
     } catch {
       // hors-ligne / réseau : on réessaiera au prochain tick.
     }
-  }, []);
+  }, [meId]);
 
   // Boucle de polling — active seulement quand l'onglet est visible.
   useEffect(() => {

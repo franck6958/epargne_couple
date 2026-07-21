@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SignOut, UserPlus } from "@phosphor-icons/react/ssr";
-import { requireUser, partnerOf } from "@/lib/dal";
+import { requireUser, partnerOf, unreadMessageCount } from "@/lib/dal";
 import { logout } from "@/app/actions/auth";
 import PushManager from "@/app/components/PushManager";
 import BottomNav from "@/app/components/BottomNav";
@@ -9,6 +9,7 @@ import Avatar from "@/app/components/Avatar";
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
   const partner = partnerOf(user);
+  const unread = await unreadMessageCount(user);
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col">
@@ -53,7 +54,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
       <main className="flex-1 px-4 pb-24 pt-4">{children}</main>
 
-      <BottomNav />
+      <BottomNav initialUnread={unread} />
     </div>
   );
 }

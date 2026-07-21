@@ -58,3 +58,12 @@ export async function sendMessage(raw: string): Promise<SendResult> {
     },
   };
 }
+
+/** Marque la messagerie comme lue pour l'utilisateur courant (remet le badge à zéro). */
+export async function markMessagesRead(): Promise<void> {
+  const user = await requireUser();
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { messagesReadAt: new Date() },
+  });
+}
